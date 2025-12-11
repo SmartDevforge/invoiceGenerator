@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width,initial-scale=1" />
+ <title>SmartDev Forge — Invoice & Receipt Generator</title>
+ <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+ <div class="card" style="margin-bottom:12px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+   <div>
+    <h1>SmartDev Forge — Invoice & Receipt Generator</h1>
+    <div class="muted" style="font-size:13px">Single-page tool — generate, preview and download invoices and receipts.
+    </div>
+   </div>
+   <div style="display:flex;gap:8px;align-items:center">
+    <div class="logo" aria-hidden="true">SD</div>
+   </div>
+  </div>
+ </div>
+
+ <div class="container">
+  <!-- left: controls -->
+  <div class="card">
+   <div class="tabs" role="tablist">
+    <button class="tab active" id="tab-invoice">Invoice</button>
+    <button class="tab" id="tab-receipt">Receipt</button>
+   </div>
+
+   <!-- INVOICE FORM -->
+   <div id="panel-invoice">
+    <div class="field-row">
+     <label>Invoice #</label>
+     <input id="invoiceNo" type="text" />
+    </div>
+    <div class="row field-row">
+     <div>
+      <label>Date</label>
+      <input id="invoiceDate" type="date" />
+     </div>
+     <div>
+      <label>Currency</label>
+      <select id="invoiceCurrency">
+       <option value="$">USD - $</option>
+       <option value="₦">NGN - ₦</option>
+       <option value="€">EUR - €</option>
+       <option value="£">GBP - £</option>
+      </select>
+     </div>
+    </div>
+
+    <div class="field-row">
+     <label>Bill To — Name</label>
+     <input id="billName" type="text" placeholder="Client name" />
+    </div>
+    <div class="field-row">
+     <label>Company / Address</label>
+     <textarea id="billAddress" rows="3" placeholder="Company, street, city"></textarea>
+    </div>
+
+    <div class="field-row">
+     <label>Your Company</label>
+     <input id="companyName" type="text" value="SmartDev Forge" />
+    </div>
+    <div style="margin-top:8px" class="card">
+     <strong class="muted">Items</strong>
+     <table id="itemsTable">
+      <thead>
+       <tr>
+        <th style="width:48%">Description</th>
+        <th style="width:12%">Qty</th>
+        <th style="width:18%">Unit</th>
+        <th style="width:18%">Amount</th>
+        <th style="width:4%"></th>
+       </tr>
+      </thead>
+      <tbody id="itemsBody"></tbody>
+     </table>
+     <div style="display:flex;justify-content:space-between;margin-top:10px;align-items:center">
+      <div>
+       <button id="addItem" class="small">+ Add Item</button>
+       <button id="clearItems" class="small ghost" style="margin-left:8px">Clear</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+       <label class="muted" style="margin:0 6px 0 0">VAT %</label>
+       <input id="taxRate" type="number" value="7.5" style="width:90px" />
+      </div>
+     </div>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:12px">
+     <button id="genInvoice" style="flex:1">Generate Invoice</button>
+     <button id="printInvoice" class="ghost small" style="width:160px">Download Invoice (PDF)</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+     <button id="downloadInvoiceHTML" class="ghost small">Download HTML</button>
+     <button id="resetInvoice" class="ghost small" style="width:120px">Reset</button>
+    </div>
+   </div>
+
+   <!-- RECEIPT FORM -->
+   <div id="panel-receipt" style="display:none;">
+    <div class="field-row">
+     <label>Receipt #</label>
+     <input id="receiptNo" type="text" />
+    </div>
+    <div class="row field-row">
+     <div>
+      <label>Date</label>
+      <input id="receiptDate" type="date" />
+     </div>
+     <div>
+      <label>Currency</label>
+      <select id="receiptCurrency">
+       <option value="$">USD - $</option>
+       <option value="₦">NGN - ₦</option>
+       <option value="€">EUR - €</option>
+       <option value="£">GBP - £</option>
+      </select>
+     </div>
+    </div>
+
+    <div class="field-row">
+     <label>Payment Method</label>
+     <select id="paymentMethod">
+      <option>Bank Transfer</option>
+      <option>Card</option>
+      <option>Cash</option>
+      <option>Wallet</option>
+      <option>USSD</option>
+      <option>Other</option>
+     </select>
+    </div>
+
+    <div class="field-row">
+     <label>Transaction Reference (optional)</label>
+     <input id="txnRef" type="text" placeholder="Transaction reference or ID" />
+    </div>
+
+    <div class="field-row">
+     <label>Customer Name</label>
+     <input id="recCustomerName" type="text" />
+    </div>
+    <div class="field-row">
+     <label>Customer Email (optional)</label>
+     <input id="recCustomerEmail" type="email" />
+    </div>
+
+    <div class="field-row">
+     <label>Description</label>
+     <input id="recDescription" type="text" placeholder="What the payment was for" />
+    </div>
+
+    <div class="row field-row">
+     <div>
+      <label>Amount Paid</label>
+      <input id="recAmount" type="number" step="0.01" value="0" />
+     </div>
+     <div>
+      <label>VAT included?</label>
+      <select id="recVat">
+       <option value="no">No</option>
+       <option value="yes">Yes</option>
+      </select>
+     </div>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:12px">
+     <button id="genReceipt" style="flex:1">Generate Receipt</button>
+     <button id="printReceipt" class="ghost small" style="width:160px">Download Receipt (PDF)</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+     <button id="downloadReceiptHTML" class="ghost small">Download HTML</button>
+     <button id="resetReceipt" class="ghost small" style="width:120px">Reset</button>
+    </div>
+   </div>
+  </div>
+
+  <!-- right: preview -->
+  <div class="preview card" id="previewWrapper">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <!-- <div><strong class="muted">Preview</strong></div> -->
+    <div style="display:flex;gap:8px">
+     <!-- <button id="demoInvoice" class="ghost small">Demo Invoice</button>
+     <button id="demoReceipt" class="ghost small">Demo Receipt</button> -->
+    </div>
+   </div>
+
+   <!-- Invoice Preview -->
+   <div id="invoicePreview" class="invoice" role="document" aria-label="Invoice preview">
+    <div class="inv-header">
+     <div class="brand">
+      <div class="logo">
+       <img src="./Logo - 1.jpg" alt="logo">
+      </div>
+      <div>
+       <div style="font-weight:700">SmartDev Forge <small>Software • DevOps • Web Performance</small></div>
+      </div>
+     </div>
+     <div class="inv-meta">
+      <div class="number" id="pInvoiceNo">Invoice #</div>
+      <div class="muted" id="pDate">Date</div>
+      <div style="margin-top:8px" class="muted">Due: <span id="pDueDate">—</span></div>
+     </div>
+    </div>
+
+    <div class="inv-to">
+     <div style="display:flex;justify-content:space-between;gap:16px">
+      <div>
+       <div class="muted" style="font-size:13px">Bill To</div>
+       <div id="pBillName" style="font-weight:700;margin-top:6px">Client Name</div>
+       <div id="pBillAddress" class="muted" style="margin-top:6px;white-space:pre-line">Address line</div>
+      </div>
+      <div style="text-align:right">
+       <div class="muted">From</div>
+       <div style="font-weight:700;margin-top:6px" id="pCompanyName">SmartDev Forge</div>
+      </div>
+     </div>
+    </div>
+
+    <div class="items">
+     <table id="pItems">
+      <thead>
+       <tr>
+        <th style="width:56%">Description</th>
+        <th style="width:12%">Qty</th>
+        <th style="width:16%">Unit</th>
+        <th style="width:16%">Amount</th>
+       </tr>
+      </thead>
+      <tbody id="pItemsBody"></tbody>
+     </table>
+    </div>
+
+    <div class="totals">
+     <div class="right">
+      <table>
+       <tbody>
+        <tr>
+         <td class="muted" style="padding:6px 8px">Subtotal</td>
+         <td style="text-align:right;padding:6px 8px" id="pSubtotal">0.00</td>
+        </tr>
+        <tr>
+         <td class="muted" style="padding:6px 8px">VAT (<span id="pTaxRate">0</span>%)</td>
+         <td style="text-align:right;padding:6px 8px" id="pTax">0.00</td>
+        </tr>
+        <tr style="font-weight:700">
+         <td style="padding:6px 8px">Total</td>
+         <td style="text-align:right;padding:6px 8px" id="pTotal">0.00</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </div>
+
+    <div class="notes">
+     <div><strong>Notes</strong></div>
+     <div style="margin-top:6px;color:#555" id="pNotes">Payment is due within 7 days. Thank you for your business.</div>
+     <footer style="margin-top:18px"><small>SmartDev Forge • Generated with SmartDev Invoice Generator</small></footer>
+    </div>
+   </div>
+
+   <!-- Receipt Preview (hidden by default, toggled) -->
+   <div id="receiptPreview" class="receipt" role="document" aria-label="Receipt preview" style="display:none">
+    <div class="rec-header">
+     <div class="brand">
+      <div class="logo">
+       <img src="./Logo - 1.jpg" alt="logo">
+      </div>
+      <div>
+       <div style="font-weight:700">SmartDev Forge <small>Software • DevOps • Web Performance</small></div>
+      </div>
+     </div>
+     <div class="inv-meta right">
+      <div class="number" id="rReceiptNo">Receipt #</div>
+      <div class="muted" id="rDate">Date</div>
+      <div style="margin-top:8px" class="muted">Method: <span id="rMethod">—</span></div>
+     </div>
+    </div>
+
+    <div style="margin-top:12px;display:flex;justify-content:space-between;gap:16px">
+     <div>
+      <div class="muted" style="font-size:13px">Received From</div>
+      <div id="rCustomerName" style="font-weight:700;margin-top:6px">Customer</div>
+      <div id="rCustomerEmail" class="muted" style="margin-top:6px">customer@example.com</div>
+     </div>
+     <div class="right" style="min-width:220px">
+      <div class="muted">Transaction Ref</div>
+      <div id="rTxnRef" style="font-weight:700;margin-top:6px">—</div>
+     </div>
+    </div>
+
+    <div style="margin-top:14px">
+     <div class="muted" style="font-size:13px">Description</div>
+     <div id="rDescription" style="font-weight:700;margin-top:6px">Payment</div>
+    </div>
+
+    <div class="totals" style="margin-top:12px">
+     <div class="right" style="min-width:260px">
+      <table>
+       <tbody>
+        <tr>
+         <td class="muted" style="padding:6px 8px">Amount Paid</td>
+         <td style="text-align:right;padding:6px 8px" id="rAmount">0.00</td>
+        </tr>
+        <tr>
+         <td class="muted" style="padding:6px 8px">VAT included</td>
+         <td style="text-align:right;padding:6px 8px" id="rVat">No</td>
+        </tr>
+        <tr style="font-weight:700">
+         <td style="padding:6px 8px">Balance</td>
+         <td style="text-align:right;padding:6px 8px" id="rBalance">0.00</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </div>
+
+    <div class="notes" style="margin-top:12px">
+     <div id="rFooterNote" style="color:#444">This receipt is system-generated and valid without a signature.</div>
+     <footer style="margin-top:18px"><small>SmartDev Forge • Generated with SmartDev Receipt Generator</small></footer>
+    </div>
+
+    <div class="stamp" aria-hidden="true">
+     <div style="text-align:center">
+      <div class="logo">
+       <img src="./Logo - 4.jpg" alt="logo">
+      </div>
+      <small>STAMP</small>
+     </div>
+    </div>
+   </div>
+
+  </div>
+
+ </div>
+
+ <script src="./index.js"></script>
+</body>
+
+</html>

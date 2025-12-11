@@ -1,0 +1,339 @@
+  :root {
+   --bg: #080808;
+   --panel: #0f0f0f;
+   --gold: #d4af37;
+   --muted: #bdbdbd;
+   --white: #ffffff;
+   --accent: #1a1a1a;
+   --shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+   font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+
+  html,
+  body {
+   height: 100%;
+   background: linear-gradient(180deg, #050505 0%, #0b0b0b 100%);
+   color: var(--white);
+   margin: 0;
+   padding: 20px;
+   box-sizing: border-box
+  }
+
+  .container {
+   max-width: 1150px;
+   margin: 0 auto;
+   display: grid;
+   grid-template-columns: 360px 1fr;
+   gap: 20px;
+   align-items: start
+  }
+
+  .card {
+   background: var(--panel);
+   border-radius: 12px;
+   padding: 18px;
+   box-shadow: var(--shadow);
+   border: 1px solid rgba(255, 255, 255, 0.03)
+  }
+
+  h1 {
+   margin: 0;
+   font-size: 18px
+  }
+
+  .muted {
+   color: var(--muted)
+  }
+
+  .tabs {
+   display: flex;
+   gap: 8px;
+   margin-top: 12px;
+   margin-bottom: 12px
+  }
+
+  .tab {
+   padding: 8px 10px;
+   border-radius: 8px;
+   background: transparent;
+   border: 1px solid transparent;
+   cursor: pointer;
+   color: var(--muted)
+  }
+
+  .tab.active {
+   background: linear-gradient(90deg, var(--gold), #c9a733);
+   color: #070707;
+   font-weight: 700;
+   border-color: rgba(0, 0, 0, 0.1)
+  }
+
+  label {
+   display: block;
+   font-size: 13px;
+   color: var(--muted);
+   margin-bottom: 6px
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="date"],
+  input[type="number"],
+  textarea,
+  select {
+   width: 100%;
+   padding: 10px;
+   border-radius: 8px;
+   border: 1px solid rgba(255, 255, 255, 0.04);
+   background: transparent;
+   color: var(--white);
+   outline: none;
+  }
+select option {
+   background: var(--panel);
+   color: var(--white)
+  }
+  .row {
+   display: flex;
+   gap: 10px
+  }
+
+  .row>* {
+   flex: 1
+  }
+
+  button {
+   background: linear-gradient(90deg, var(--gold), #c9a733);
+   border: none;
+   padding: 10px 12px;
+   border-radius: 8px;
+   color: #060606;
+   font-weight: 700;
+   cursor: pointer
+  }
+
+  button.ghost {
+   background: transparent;
+   border: 1px solid rgba(255, 255, 255, 0.06);
+   color: var(--muted);
+   font-weight: 600
+  }
+
+  button.small {
+   padding: 8px 10px;
+   font-size: 13px
+  }
+
+  table {
+   width: 100%;
+   border-collapse: collapse;
+   margin-top: 8px
+  }
+
+  table thead th {
+   font-size: 12px;
+   text-align: left;
+   color: var(--muted);
+   padding: 8px 6px;
+   border-bottom: 1px solid rgba(255, 255, 255, 0.04)
+  }
+
+  table tbody td {
+   padding: 8px 6px;
+   border-bottom: 1px dashed rgba(255, 255, 255, 0.03)
+  }
+
+  /* Preview */
+  .preview {
+   padding: 18px;
+   background: linear-gradient(180deg, #0b0b0b, #0c0c0c);
+   border-radius: 12px;
+   border: 1px solid rgba(255, 255, 255, 0.03);
+   min-height: 200px
+  }
+
+  .invoice,
+  .receipt {
+   background: #fff;
+   color: #111;
+   border-radius: 8px;
+   padding: 22px;
+   width: 820px;
+   max-width: 100%;
+   position: relative
+  }
+
+  .inv-header,
+  .rec-header {
+   display: flex;
+   justify-content: space-between;
+   align-items: start;
+   gap: 16px
+  }
+
+  .brand {
+   display: flex;
+   gap: 12px;
+   align-items: center
+  }
+
+  .logo {
+   width: 64px;
+   height: 64px;
+   border-radius: 8px;
+   background: linear-gradient(135deg, var(--gold), #c9a733);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-weight: 800;
+   color: #070707;
+   font-size: 18px
+  }
+  .logo img {
+   width: 64px;
+   height: 64px;
+   border-radius: 8px;
+   object-fit: cover;
+  }
+
+  .brand small {
+   display: block;
+   font-weight: 400;
+   color: #666
+  }
+
+  .inv-meta {
+   text-align: right
+  }
+
+  .inv-meta .number {
+   font-size: 18px;
+   font-weight: 700
+  }
+
+  .inv-to {
+   margin-top: 12px;
+   padding-top: 12px;
+   border-top: 1px solid #eee
+  }
+
+  .items table {
+   width: 100%;
+   border-collapse: collapse
+  }
+
+  .items th,
+  .items td {
+   padding: 10px;
+   border-bottom: 1px solid #eee;
+   text-align: left
+  }
+
+  .totals {
+   margin-top: 14px;
+   display: flex;
+   justify-content: flex-end
+  }
+
+  .totals .right {
+   min-width: 260px
+  }
+
+  .notes {
+   margin-top: 12px;
+   color: #444;
+   font-size: 13px
+  }
+
+  footer small {
+   color: #777
+  }
+
+  /* Stamp for receipt */
+  .stamp {
+   position: absolute;
+   right: 28px;
+   bottom: 1px;
+   width: 80px;
+   height: 80px;
+   border-radius: 8px;
+   background: linear-gradient(135deg,  #96f1ab, #237135);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-weight: 900;
+   color: #fff;
+   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+   transform: rotate(-8deg);
+   border: 3px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .stamp small {
+   font-weight: 700;
+   display: block;
+   font-size: 10px;
+   color: #070707;
+   opacity: 0.95
+  }
+
+  /* responsive */
+  @media (max-width:980px) {
+   .container {
+    grid-template-columns: 1fr;
+    padding: 12px
+   }
+  }
+
+  /* print rules - show only active preview on print */
+  @media print {
+   body {
+    background: white;
+    color: #000
+   }
+
+   .container> :not(.preview) {
+    display: none !important
+   }
+
+   .preview {
+    box-shadow: none
+   }
+
+   .invoice,
+   .receipt {
+    border-radius: 0;
+    padding: 12px;
+    width: 100%
+   }
+
+   @page {
+    size: A4;
+    margin: 12mm;
+   }
+  }
+
+  /* small helper */
+  .flex-between {
+   display: flex;
+   justify-content: space-between;
+   align-items: center
+  }
+
+  .muted-ss {
+   color: var(--muted);
+   font-size: 13px
+  }
+
+  .right {
+   text-align: right
+  }
+
+  .inline {
+   display: inline-flex;
+   gap: 8px;
+   align-items: center
+  }
+
+  .field-row {
+   margin-bottom: 10px
+  }
